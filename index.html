@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Languages | Tłumaczenia</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#26364a;
+  background:#f3f6fa;
+}
+header {
+  background:#142b45;
+  color:white;
+  padding:22px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo { font-size:25px;font-weight:bold; }
+button,.btn {
+  background:#d9ad54;
+  color:#142b45;
+  border:0;
+  border-radius:8px;
+  padding:13px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+}
+.hero {
+  background:#142b45;
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
+.hero h1 {font-size:38px;}
+.hero p {font-size:19px;color:#dce7f1;}
+section {
+  max-width:1000px;
+  margin:45px auto;
+  padding:0 20px;
+}
+.services {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:20px;
+}
+.service {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 15px #0000000c;
+}
+form {
+  display:grid;
+  gap:14px;
+  background:white;
+  padding:25px;
+  border-radius:12px;
+}
+input,textarea {
+  width:100%;
+  padding:14px;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  font:inherit;
+}
+textarea {min-height:120px;}
+footer {
+  background:#142b45;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+.note {font-size:13px;color:#687789;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Two Languages</div>
+  <button onclick="toggleLanguage()" id="lang">PL</button>
+</header>
+
+<div class="hero">
+  <h1 id="heading">Два языка — один общий мир</h1>
+  <p id="subtitle">Переводы с русского на польский и обратно</p>
+  <a href="#contact" class="btn" id="order">Заказать перевод</a>
+</div>
+
+<section>
+  <h2 id="servicesTitle">Наши услуги</h2>
+  <div class="services">
+    <div class="service">
+      <h3 id="s1">📄 Перевод документов</h3>
+      <p id="d1">Перевод обычных текстов и документов.</p>
+    </div>
+    <div class="service">
+      <h3 id="s2">✉️ Письма и сообщения</h3>
+      <p id="d2">Помощь с деловой перепиской.</p>
+    </div>
+    <div class="service">
+      <h3 id="s3">🌍 Русский ↔ Польский</h3>
+      <p id="d3">Переводы в обоих направлениях.</p>
+    </div>
+    <div class="service">
+      <h3 id="s4">✍️ Проверка текстов</h3>
+      <p id="d4">Редактирование и исправление ошибок.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 id="contactTitle">Связаться с нами</h2>
+  <form id="contactForm">
+    <input id="name" placeholder="Твоё имя" required>
+    <input id="email" type="email"
+           placeholder="Твоя электронная почта" required>
+    <textarea id="message"
+              placeholder="Опиши, какой перевод тебе нужен"
+              required></textarea>
+    <button type="submit" id="send">Отправить запрос</button>
+  </form>
+  <p class="note" id="note">
+    Отправка запроса откроет твою почтовую программу.
+  </p>
+  <p>
+    Email: <a href="mailto:vivancuk042@gmail.com">
+    vivancuk042@gmail.com</a>
+  </p>
+  <p class="note">
+    Официальные присяжные переводы выполняются
+    уполномоченными присяжными переводчиками.
+  </p>
+</section>
+
+<footer>
+  Two Languages © 2026
+</footer>
+
+<script>
+let polish = false;
+
+const translations = {
+ heading:["Dwa języki — jeden wspólny świat",
+          "Два языка — один общий мир"],
+ subtitle:["Tłumaczenia z polskiego na rosyjski i odwrotnie",
+           "Переводы с русского на польский и обратно"],
+ order:["Zamów tłumaczenie","Заказать перевод"],
+ servicesTitle:["Nasze usługi","Наши услуги"],
+ s1:["📄 Tłumaczenie dokumentów","📄 Перевод документов"],
+ d1:["Tłumaczenie zwykłych tekstów i dokumentów.",
+     "Перевод обычных текстов и документов."],
+ s2:["✉️ Listy i wiadomości","✉️ Письма и сообщения"],
+ d2:["Pomoc w korespondencji biznesowej.",
+     "Помощь с деловой перепиской."],
+ s3:["🌍 Polski ↔ Rosyjski","🌍 Русский ↔ Польский"],
+ d3:["Tłumaczenia w obu kierunkach.",
+     "Переводы в обоих направлениях."],
+ s4:["✍️ Korekta tekstów","✍️ Проверка текстов"],
+ d4:["Redagowanie i poprawianie błędów.",
+     "Редактирование и исправление ошибок."],
+ contactTitle:["Kontakt z nami","Связаться с нами"],
+ name:["Twoje imię","Твоё имя"],
+ email:["Twój adres e-mail","Твоя электронная почта"],
+ message:["Opisz, jakiego tłumaczenia potrzebujesz",
+          "Опиши, какой перевод тебе нужен"],
+ send:["Wyślij zapytanie","Отправить запрос"],
+ note:["Wysłanie zapytania otworzy program pocztowy.",
+       "Отправка запроса откроет твою почтовую программу."]
+};
+
+function toggleLanguage() {
+ polish = !polish;
+ document.documentElement.lang = polish ? "pl" : "ru";
+ document.getElementById("lang").textContent =
+   polish ? "RU" : "PL";
+
+ for (const id in translations) {
+   const el = document.getElementById(id);
+   const value = translations[id][polish ? 0 : 1];
+   if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+     el.placeholder = value;
+   } else {
+     el.textContent = value;
+   }
+ }
+}
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+ e.preventDefault();
+
+ const name = document.getElementById("name").value;
+ const email = document.getElementById("email").value;
+ const message = document.getElementById("message").value;
+
+ const subject = encodeURIComponent(
+   polish ? "Zapytanie o tłumaczenie" : "Запрос на перевод"
+ );
+ const body = encodeURIComponent(
+   "Name / Imię: " + name +
+   "\nEmail: " + email +
+   "\nMessage / Wiadomość: " + message
+ );
+
+ window.location.href =
+   "mailto:vivancuk042@gmail.com?subject=" +
+   subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
